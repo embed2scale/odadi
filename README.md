@@ -6,8 +6,10 @@ Detect forest disturbances and attribute their cause from Sentinel-1 and Sentine
 
 **Coming soon (December 2026):** the benchmark dataset, code and model weights.
 
+- Benchmark dataset (coming soon): [huggingface.co/datasets/embed2scale/odadi](https://huggingface.co/datasets/embed2scale/odadi)
+- Model weights (coming soon): [huggingface.co/embed2scale/odadi](https://huggingface.co/embed2scale/odadi)
 - Demo data (coming soon): [huggingface.co/datasets/embed2scale/odadi-demo](https://huggingface.co/datasets/embed2scale/odadi-demo)
-- Benchmark dataset (coming soon): huggingface.co/datasets/embed2scale/odadi
+- Everything on Hugging Face in one place: [huggingface.co/collections/embed2scale/odadi](https://huggingface.co/collections/embed2scale/odadi)
 - Contact: Damien Robert, University of Zurich, damien.robert@uzh.ch
 
 ## Acknowledgements
