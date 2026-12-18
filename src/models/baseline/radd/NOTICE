@@ -1,0 +1,31 @@
+RADD baseline
+=============
+
+The RADD baseline in this directory is built on Python translations of bayts by
+Johannes Reiche and of parts of the bfast R package, applied to single-pixel
+Sentinel-1 time series.
+
+This directory is distributed under the GNU General Public License, version 3 or
+later (SPDX: GPL-3.0-or-later). The full licence text is in LICENSE in this
+directory. This directory is an exception to the MIT licence at the root of the
+repository; the MIT licence does not apply here.
+
+Files and their sources
+-----------------------
+
+features.py is translated from R from the bfast package (functions bfastts and
+bfastpp), https://cran.r-project.org/package=bfast, which is licensed under the
+GNU GPL, version 2 or later. It is distributed here under GPL-3.0-or-later.
+
+bayts.py is translated from R and adapted from bayts by Johannes Reiche,
+https://github.com/jreiche/bayts, which is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0). The R code was translated to
+Python and adapted to the ODADi data loaders and evaluation. bayts.py keeps its
+CC BY 4.0 licence; the full text is in LICENSE.CC-BY-4.0 in this directory and a
+summary is at https://creativecommons.org/licenses/by/4.0/. The CC BY 4.0
+material is provided as-is, without warranties; see Section 5 of that file.
+Because bayts.py uses features.py, the baseline as a whole is distributed under
+GPL-3.0-or-later.
+
+adapter.py and run.py connect the baseline to the ODADi data loaders and
+evaluation, and are distributed under GPL-3.0-or-later.

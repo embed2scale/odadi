@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv
+
+# Local secrets (W&B keys, tokens) read by rootutils
+.env
+
+# Dataset
+/data/
+
+# SLURM/HPC run logs (HPC-side artefacts, never useful in version control)
+logs/
+
+# IDE
+.vscode/

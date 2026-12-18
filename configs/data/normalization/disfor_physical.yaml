@@ -1,0 +1,12 @@
+# @package data
+
+normalization_stats:
+  s1:
+    # bands: VV, VH
+    mean: [0.0, 0.0]
+    std: [100, 100]
+  s2:
+    # Subtract Sentinel-2's +1000 processing offset so (DN - 1000) / 10000 is surface reflectance in [0, 1].
+    mean: [1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]
+    std:
+      [10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000]

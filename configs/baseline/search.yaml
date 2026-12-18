@@ -1,0 +1,53 @@
+# Detector grids from the September 18 operational baseline sweeps.
+# NRT sensor/input choices are the ones scored in the paper's Table 1:
+# EWMA S1 VH, CUSUM S2 NDMI, MOSUM S2 NBR, CCDC S2 B12, IQR S2 NBR.
+start_offset_years: 1
+
+radd:
+  fixed: {data.image_size: 1}
+  grid:
+    radd.pnf_min: [0.70, 0.75]
+    radd.confirmation_threshold: [0.95, 0.975, 0.99, 0.995]
+    radd.confirmation_window_days: [30, 60, 90, 120]
+fordead:
+  fixed: {data.image_size: 1}
+  grid:
+    fordead.threshold: [0.12, 0.16, 0.20, 0.28]
+    fordead.nmax_anomaly: [2, 3, 4, 6]
+ewma:
+  fixed: {nrt.sensor: s1, nrt.input: VH}
+  grid:
+    nrt.ewma.sensitivity: [1.5, 2.0, 2.5, 3.5]
+cusum:
+  fixed: {nrt.sensor: s2, nrt.input: NDMI}
+  grid:
+    nrt.cusum.sensitivity: [0.01, 0.025, 0.05, 0.10]
+mosum:
+  fixed: {nrt.sensor: s2, nrt.input: NBR}
+  grid:
+    nrt.mosum.sensitivity: [0.001, 0.01, 0.025, 0.05]
+ccdc:
+  fixed: {nrt.sensor: s2, nrt.input: B12}
+  grid:
+    nrt.ccdc.sensitivity: [2.5, 3.0, 4.0, 5.0]
+    nrt.ccdc.boundary: [2, 3, 4, 6]
+iqr:
+  fixed: {nrt.sensor: s2, nrt.input: NBR}
+  grid:
+    nrt.iqr.sensitivity: [1.0, 1.5, 2.0, 3.0]
+    nrt.iqr.boundary: [2, 3, 4, 6]
+cold:
+  grid:
+    baseline.p_cg: [0.975, 0.99, 0.995, 0.999]
+    baseline.conse: [4, 6, 8, 10]
+sccd:
+  grid:
+    baseline.p_cg: [0.975, 0.99, 0.995, 0.999]
+    baseline.angle_threshold_degrees: [20, 30, 45, 60]
+dist_s1:
+  grid:
+    dist_s1.low_confidence_threshold: [2.0, 2.5, 3.0, 4.0]
+    operational_accumulator_threshold: [2, 3, 4, 6]
+sits_bert:
+  grid:
+    operational_accumulator_threshold: [2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96]

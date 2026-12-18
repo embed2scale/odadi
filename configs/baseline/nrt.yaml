@@ -1,0 +1,70 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  - _self_
+
+task_name: nrt
+tags: ["nrt"]
+test: false
+
+nrt:
+  output_dir: ${paths.output_dir}/nrt
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+
+  # Every configured monitor consumes the same already-loaded batch.
+  algorithms: ["ewma", "cusum", "mosum", "ccdc", "iqr"]
+  sensor: s2
+  input: NDVI
+  use_search_profile_input: true
+  history_years: 2
+  min_history_observations: 10
+  image_size: 1
+
+  ewma:
+    trend: true
+    harmonic_order: 2
+    sensitivity: 3.5 #original: 2.0
+    lambda_: 0.3
+    threshold_outlier: 10.0
+    fit_method: OLS
+    screen_outliers: Shewhart
+    shewhart_l: 5.0
+
+  cusum:
+    trend: true
+    harmonic_order: 2
+    sensitivity: 0.01 #original: 0.05
+    fit_method: ROC
+    fit_alpha: 0.05
+
+  mosum:
+    trend: true
+    harmonic_order: 2
+    sensitivity: 0.001 #original: 0.05
+    fit_method: ROC
+    fit_alpha: 0.05
+    h: 0.25
+
+  ccdc:
+    trend: true
+    harmonic_order: 2
+    sensitivity: 4.0 #original: 3.0
+    boundary: 6 #original: 3
+    fit_method: CCDC-stable
+    # Automatically disabled for S1, which has no B03/B11 cloud-screening inputs.
+    screen_outliers: CCDC_RIRLS
+    # disfor_physical converts Sentinel-2 reflectance to [0, 1] by removing the +1000 processing offset.
+    scaling_factor: 1.0
+
+  iqr:
+    trend: false
+    harmonic_order: 3
+    sensitivity: 2.0 #original: 1.5
+    boundary: 6 #original: 3
+    fit_method: OLS

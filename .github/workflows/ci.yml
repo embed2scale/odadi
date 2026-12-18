@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      # uv.lock pins CUDA wheels of torch. Install the CPU wheels of the same
+      # versions instead, then every other locked package without resolving.
+      - name: Install locked dependencies with CPU PyTorch
+        run: |
+          uv venv --python 3.12
+          uv pip install --index-url https://download.pytorch.org/whl/cpu \
+            torch==2.11.0 torchvision==0.26.0
+          uv export --locked --no-hashes --no-emit-project --format requirements.txt \
+            | grep -v -E '^(torch|torchvision|triton)==|^(nvidia|cuda)-' \
+            > "$RUNNER_TEMP/requirements.txt"
+          uv pip install --no-deps -r "$RUNNER_TEMP/requirements.txt"
+
+      - name: Lint
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+
+      # Tests that need a GPU skip themselves.
+      - name: Test
+        run: uv run --no-sync pytest -q

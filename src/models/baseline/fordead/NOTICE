@@ -1,0 +1,16 @@
+FORDEAD baseline
+================
+
+The files in this directory are distributed under the GNU General Public
+License, version 3 or later (SPDX: GPL-3.0-or-later). The full licence text is
+in LICENSE in this directory. This directory is an exception to the MIT licence
+at the root of the repository; the MIT licence does not apply here.
+
+fordead.py implements the FORDEAD forest dieback detection workflow for a
+single Sentinel-2 pixel time series. FORDEAD is developed at
+https://gitlab.com/fordead/fordead_package. The other files in this directory
+connect that implementation to the ODADi data loaders and evaluation.
+
+fordead.py imports helper functions from src/models/baseline/radd/features.py,
+which is also distributed under GPL-3.0-or-later (see the NOTICE file in that
+directory).

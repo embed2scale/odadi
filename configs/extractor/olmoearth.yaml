@@ -1,0 +1,5 @@
+_target_: src.data.embeddings.olmoearth.OlmoEarthEmbeddingExtractor
+input_size: 128
+patch_size: 4
+model_path: null
+compile_model: true

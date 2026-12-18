@@ -1,0 +1,9 @@
+# @package _global_
+
+sensors: ["s2"]
+
+extractor:
+  _target_: src.data.embeddings.ssl4eo_s12.SSL4EOS12EmbeddingExtractor
+  checkpoint_path: null
+  layer: -1
+  compile_model: true

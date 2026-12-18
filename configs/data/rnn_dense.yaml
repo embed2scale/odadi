@@ -1,0 +1,21 @@
+defaults:
+  - disfor
+  - _self_
+
+dataset_kind: dense_timeseries
+
+# Durations use 365.25 days/year. Only starts with full window coverage, at least
+# t_end acquisitions, and possible supervised dates are eligible for training.
+window_years: 2.5
+warmup_years: 1.5
+# Combined S1/S2 count. Preserve the first image, uniformly sample the rest,
+# and retry thinning if no supervised date survives.
+t_end: 200
+epoch_multiplier: 10
+
+# Validation/test load complete site timelines, without thinning or repetition.
+# Each training site's weight is the largest inverse class site-frequency weight
+# among its disturbance classes. Multiple disturbances per site are supported.
+importance_sampling_alpha: 0.5
+
+batch_size: 16

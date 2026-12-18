@@ -1,0 +1,69 @@
+# @package _global_
+
+data:
+  sensors: ["s2"]
+  image_size: 1
+
+trainer:
+  limit_train_batches: 1.0
+
+model:
+  _target_: src.models.disfor_module.DisforLitModule
+  # Use the native cuDNN RNN; torch.compile does not capture nn.GRU/nn.LSTM.
+  compile: false
+  disturbance_classes: ${data.num_disturbance_classes}
+  no_disturbance_class_id: ${data.no_disturbance_class_id}
+  disturbance_class_name_map: ${data.disturbance_class_name_map}
+  validation_predictions_dir: ${paths.output_dir}/validation_predictions
+
+  network:
+    _target_: src.models.components.rnn_dense.RnnDenseModel
+    use_prior_year_state: true
+    annual_embedding:
+      _target_: src.models.components.dl_blocks.OneDPositionalEmbedding
+      output_dim: 16
+      min_period: 7.0
+      max_period: 365.2425
+      clamp_positions: false
+      wrap_above_period: false
+    image_processors:
+      s2:
+        _target_: src.models.components.image_processors.NDVIImageProcessor
+        sensor: s2
+        center_pixel_only: true
+        output_dim: 32
+        hidden_dims: []
+        dropout: 0.0
+
+    rnn:
+      # Override _target_ with torch.nn.LSTM to compare cell types.
+      _target_: torch.nn.GRU
+      input_size: ${eval:'${model.network.image_processors.s2.output_dim} + ${model.network.annual_embedding.output_dim}'}
+      hidden_size: 256
+      num_layers: 1
+      batch_first: true
+      bidirectional: false
+
+    predictor:
+      _target_: src.models.components.heads.predictors.MLPDisforPredictor
+      trunk_output_dim: 128
+      trunk_hidden_dims: [128]
+      head_hidden_dims: []
+      disturbance_classes: ${data.num_disturbance_classes}
+      absolute_date_embedding: null
+      dropout: 0.0
+
+  loss:
+    # Event age, in days after the evidence end, at which the target becomes
+    # no disturbance.
+    _target_: src.models.components.heads.losses.HardSwitchClassificationLoss
+    no_disturbance_class_id: ${data.no_disturbance_class_id}
+    disturbance_weight: 1.0
+    forget_period: 365.0
+
+  optimizer:
+    _target_: torch.optim.AdamW
+    _partial_: true
+    lr: 1e-4
+    weight_decay: 1e-3
+  scheduler: null

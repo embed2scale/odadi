@@ -1,0 +1,101 @@
+data:
+  _target_: src.data.disfor_datamodule.DISFORDataModule
+  batch_size: 16
+  cache_sensor_timelines: false
+  data_root: null
+  data_transforms: null
+  dataset_kind: dense_timeseries
+  days_before: 30
+  days_context: 15
+  days_context_after: null
+  days_context_before: null
+  disturbance_class_name_map:
+    0: Clear Cut
+    1: Thinning
+    2: Salvage
+    3: Wildfire
+    4: Wind
+    5: Biotic
+    6: No Disturbance
+  disturbance_label_id_map:
+    211: 0
+    212: 1
+    220: 2
+    221: 2
+    222: 2
+    230: 5
+    231: 5
+    232: 5
+    242: 3
+    243: 4
+  epoch_multiplier: 10
+  filtered_label_codes:
+  - 213
+  fold_id: 0
+  ignored_label_codes:
+  - 241
+  - 200
+  - 240
+  - 245
+  image_size: 1
+  importance_sampling_alpha: 0.5
+  match_target_orbit: false
+  no_disturbance_class_id: 6
+  normalization_stats:
+    s1:
+      mean:
+      - 0
+      - 0
+      std:
+      - 100
+      - 100
+    s2:
+      mean:
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      - 1000
+      std:
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+      - 10000
+  num_disturbance_classes: 7
+  num_workers: 22
+  persistent_workers: true
+  pin_memory: true
+  prefetch_factor: 2
+  rebuild_frames: false
+  revegetalisation_label_id_map:
+    120: 1
+    121: 2
+    122: 3
+    123: 4
+  s2_interpolation_mode: bilinear
+  s2_legacy_cloud_filter: false
+  sensors:
+  - s2
+  splits_path: null
+  t_end: 60
+  target_sensors: null
+  test_split: test
+  warmup_years: 1.5
+  window_years: 2.5
+  yearly_window_closed: both
+  years_context: 1

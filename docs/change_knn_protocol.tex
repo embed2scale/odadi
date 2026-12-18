@@ -1,0 +1,30 @@
+\paragraph{Change-direction nearest-neighbor evaluation.}
+We evaluate each frozen embedding representation independently using the standard
+DISFOR temporal windows and center-pixel features. For each target date, we
+subtract the mean context feature from the mean recent feature, averaging only
+valid acquisitions. The reference bank contains every non-ignored training window
+once, without importance sampling. We retain the standard six disturbance types
+during their annotated evidence intervals and for less than 180 days after
+evidence end, and assign no disturbance otherwise. This includes the full
+annotated duration of biotic disturbances. We apply exact cosine-distance
+$k$-nearest-neighbor classification with uniform votes. For each representation,
+we tune $k\in\{1,3,5,10,25,50\}$ separately for each evaluation fold~$n$.
+We use fold~$(n+1)\bmod 5$ for tuning and build the tuning reference bank
+from the other three folds, excluding both the tuning and evaluation folds.
+We maximize operational macro class F1 at 365 days by default, with a
+60-day option, and break ties in favor of smaller $k$. We then rebuild the
+reference bank from all four non-evaluation folds and score fold~$n$.
+All evaluations use a fixed accumulator threshold of~3. Each positive
+observation adds one, each negative observation subtracts one, and the
+accumulator is bounded below by zero. Class-specific positives follow the
+multiclass argmax. A separate binary stream is positive when $p(\text{no disturbance})<0.5$. Alerts use the standard 365-day
+rest period. We evaluate operational matching windows ending 60 and 365 days
+after evidence end, with the standard early allowance of up to 14 days and
+monitoring beginning one year after the first observation. For each horizon,
+we sum true positives, false positives, and false negatives across all five
+validation folds before computing per-class F1 and its unweighted mean across
+the six disturbance types, along with binary F1 from the separate
+probability-threshold stream. As a raw-input baseline,
+we apply the same protocol to the 12 normalized Sentinel-2 bands concatenated
+with NDVI, NDMI, and NDWI, using the temporal MLP's preprocessing without learned
+layers.

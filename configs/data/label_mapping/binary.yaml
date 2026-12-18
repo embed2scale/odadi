@@ -1,0 +1,39 @@
+# @package data
+
+# Canonical DISFOR semantic label codes -> task-specific compact classifier IDs.
+# Filtered labels are removed from lookup so they do not mask other annotations.
+filtered_label_codes:
+  - 213 # Forestry Mulching (Non Forest Vegetation Removal)
+
+# Ignored labels are kept in lookup and encoded as ignore targets.
+ignored_label_codes:
+  - 241 # Drought
+  - 200 # Disturbed
+  - 240 # Abiotic
+  - 245 # Flood
+
+disturbance_label_id_map:
+  211: 0 # Clear Cut
+  212: 0 # Thinning
+  220: 0 # Salvage
+  221: 0 # After Biotic Disturbance
+  222: 0 # After Abiotic Disturbance
+  242: 0 # Wildfire
+  243: 0 # Wind
+  230: 0 # Biotic
+  231: 0 # Bark Beetle (with decline)
+  232: 0 # Gypsy Moth (temporary)
+
+no_disturbance_class_id: 1
+
+num_disturbance_classes: 2
+
+disturbance_class_name_map:
+  0: Disturbance
+  1: No Disturbance
+
+revegetalisation_label_id_map:
+  120: 1 # Revegetation
+  121: 2 # With Trees (after clear cut)
+  122: 3 # Canopy closing (after thinning/defoliation)
+  123: 4 # Without Trees (shrubs and grasses, no reforestation visible)

@@ -1,0 +1,3 @@
+_target_: src.data.embeddings.betaearth.BetaEarthEmbeddingExtractor
+model_name: asterisk-labs/betaearth-segformer-film-robust
+sensors: ${sensors}

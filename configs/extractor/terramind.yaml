@@ -1,0 +1,10 @@
+# @package _global_
+
+sensors: ["s1", "s2"]
+
+extractor:
+  _target_: src.data.embeddings.terramind.TerraMindEmbeddingExtractor
+  model_name: terramind_v1_small
+  checkpoint_path: null
+  layer: -1
+  compile_model: true

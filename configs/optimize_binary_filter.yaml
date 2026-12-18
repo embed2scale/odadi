@@ -1,0 +1,27 @@
+defaults:
+  - _self_
+  - paths: default
+  - hydra: default
+
+task_name: optimize_binary_filter
+tags: [operational, binary-filter]
+test: false
+
+prediction_path: ???
+output_path: null
+# Path to a saved optimized_binary_filter.json or binary_filter.json. When set,
+# skip fitting and score evaluation_predictions with those thresholds.
+binary_filter_path: null
+data_root: ${paths.data_dir}/odadi
+splits_path: null
+fold_id: 0
+split: train
+start_offset_years: 1
+t_after_days: 60
+rest_period_days: 365
+alphas: [0.1, 0.3, 0.5, 0.7, 0.9]
+accumulator_thresholds: [1.0, 2.0, 4.0, 6.0, 10.0]
+
+hydra:
+  job:
+    chdir: false

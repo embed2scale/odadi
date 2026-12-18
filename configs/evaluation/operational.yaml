@@ -1,0 +1,50 @@
+# Shared train-fit and validation scoring settings.
+paths:
+  label_mapping_config: configs/data/label_mapping/default.yaml
+evaluation_window:
+  start_offset_years: 1
+  t_before_days: 14
+  t_after_days: 60
+  require_full_post_event_window: false
+baselines:
+  nrt:
+    prediction_column: nrt_detected
+    filter_enabled: false
+    rest_period_days: 36500
+  radd:
+    prediction_column: radd_detected
+    filter_enabled: false
+    rest_period_days: 36500
+  fordead:
+    prediction_column: fordead_anomaly_confirmed
+    filter_enabled: false
+    rest_period_days: 36500
+  dist_s1:
+    prediction_column: dist_s1_detected
+    filter_enabled: true
+    accumulator_threshold: 4.0
+    rest_period_days: 36500
+  cold:
+    prediction_column: pyxccd_detection_confirmed
+    filter_enabled: false
+    rest_period_days: 36500
+  sccd:
+    prediction_column: sccd_detection_confirmed
+    filter_enabled: false
+    rest_period_days: 36500
+  sits_bert:
+    prediction_column: hard_disturbance
+    filter_enabled: true
+    accumulator_threshold: 2.0
+    rest_period_days: 36500
+
+trained_models:
+  rest_period_days: 365
+  class_columns:
+    Clear Cut: proba_clear_cut
+    Thinning: proba_thinning
+    Salvage: proba_salvage
+    Wildfire: proba_wildfire
+    Wind: proba_wind
+    Biotic: proba_biotic
+    No Disturbance: proba_no_disturbance

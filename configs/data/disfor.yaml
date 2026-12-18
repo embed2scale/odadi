@@ -1,0 +1,61 @@
+defaults:
+  - label_mapping: default
+  - normalization: disfor_physical
+  - _self_
+
+_target_: src.data.disfor_datamodule.DISFORDataModule
+
+# Dataset source and split selection. data_root holds timeline.parquet, splits.parquet,
+# the DISFOR labels (scripts/prepare_labels.py) and patches/<patch_size>/; see docs/data.md.
+data_root: ${paths.data_dir}/odadi
+# Crop size version to read: 252, 132 or 1 pixels (any size converted, see docs/data.md).
+# null reads the only size under data_root/patches and fails if there are several.
+# image_size below can crop further at load time.
+patch_size: null
+splits_path: null
+fold_id: 0
+# Split exposed through test_dataloader. Use val when a dataset has no test rows.
+test_split: test
+sensors: ["s1", "s2"]
+# Sample layout: windowed (recent/yearly context per frame), single_image (one frame),
+# or full_timeseries (all configured sensor timelines per sample).
+dataset_kind: windowed
+# Legacy Zarr roots only: rebuild their frame index from the stores.
+rebuild_frames: False
+# Apply the old patch-level S2 rule to targets and context: cloud_frac < 50 OR is_clear.
+s2_legacy_cloud_filter: False
+
+# Temporal sample windows.
+# When positive, a target requires at least one other frame in its [date - days_before, date] window.
+days_before: 30
+years_context: 1
+days_context: 15
+# Optional asymmetric yearly context. Null preserves the symmetric days_context default.
+days_context_before: null
+days_context_after: null
+yearly_window_closed: both
+# Optional subset of loaded sensors permitted to define target frames.
+target_sensors: null
+# Restrict S1 context to the target frame's relative orbit (and direction when known).
+match_target_orbit: False
+image_size: null
+# Interpolation used to upsample the S2 20 m and 60 m bands onto the 10 m grid.
+s2_interpolation_mode: bilinear
+# Cache complete cropped sensor timelines per worker. Useful for dense evaluation
+# with tiny spatial crops; keep disabled for normal patch training.
+cache_sensor_timelines: False
+
+# Optional sample-level transform callable.
+data_transforms: null
+
+# PyTorch DataLoader settings.
+batch_size: 128 # Needs to be divisible by the number of devices.
+# GPU decoding uses fetch threads. CPU decoding uses DataLoader workers.
+num_workers: 4
+rumi_device: auto
+prefetch_factor: 2
+persistent_workers: True
+pin_memory: True
+
+# Importance sampling over training disturbance labels. 0 disables it.
+importance_sampling_alpha: 0.5

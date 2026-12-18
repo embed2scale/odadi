@@ -1,0 +1,69 @@
+# @package _global_
+
+# Pixel-wise current-date attention over the merged sensor timeline.
+data:
+  sensors: ["s2"]
+  image_size: 1
+
+model:
+  _target_: src.models.disfor_module.DisforLitModule
+
+  compile: false
+  disturbance_classes: ${data.num_disturbance_classes}
+  no_disturbance_class_id: ${data.no_disturbance_class_id}
+  disturbance_class_name_map: ${data.disturbance_class_name_map}
+  validation_predictions_dir: ${paths.output_dir}/validation_predictions
+
+  network:
+    _target_: src.models.components.disfor_model.DisforModel
+
+    image_processors:
+      s2:
+        _target_: src.models.components.image_processors.NDVIImageProcessor
+        sensor: s2
+        center_pixel_only: true
+        output_dim: 32
+        hidden_dims: []
+        dropout: 0.0
+
+    aggregator:
+      _target_: src.models.components.aggregators.PerceiverAggregator
+      input_dim: ${model.network.image_processors.s2.output_dim}
+      d_model: 128
+      n_head: 8
+      depth: 2
+      ffn_expansion: 1.0
+      position_embedding:
+        _target_: src.models.components.dl_blocks.OneDPositionalEmbedding
+        output_dim: ${model.network.aggregator.d_model}
+        min_period: 1.0
+        max_period: ${eval:'365 * (${data.years_context} + 1)'}
+        clamp_positions: false
+      observation_dropout: 0.0
+      include_current_in_context: true
+      mode: cross_attention
+      time_mode: target_relative
+      dropout: 0.0
+
+    predictor:
+      _target_: src.models.components.heads.predictors.MLPDisforPredictor
+      trunk_output_dim: 128
+      disturbance_classes: ${data.num_disturbance_classes}
+      trunk_hidden_dims: [128]
+      head_hidden_dims: []
+      absolute_date_embedding: null
+      dropout: 0.0
+
+  loss:
+    _target_: src.models.components.heads.losses.HardSwitchClassificationLoss
+    no_disturbance_class_id: ${data.no_disturbance_class_id}
+    disturbance_weight: 1.0
+    forget_period: 365.0
+
+  optimizer:
+    _target_: torch.optim.AdamW
+    _partial_: true
+    lr: 1e-4
+    weight_decay: 1e-1
+
+  scheduler: null

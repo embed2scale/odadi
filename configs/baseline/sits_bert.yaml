@@ -1,0 +1,71 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /trainer: gpu
+  - /paths: default
+  - /hydra: default
+  - override /data/label_mapping: binary
+  - override /data/normalization: None
+  - _self_
+
+task_name: sits_bert
+tags: ["sits-bert", "paper", "binary"]
+
+data:
+  batch_size: 64
+  test_split: val
+  sensors: ["s2"]
+  target_sensors: ["s2"]
+  image_size: 1
+  cache_sensor_timelines: true
+  days_before: 1460
+  years_context: 0
+  days_context: 0
+  normalization_stats: null
+  importance_sampling_alpha: 0.5
+
+model:
+  _target_: src.models.disfor_module.DisforLitModule
+  compile: false
+  disturbance_classes: ${data.num_disturbance_classes}
+  no_disturbance_class_id: ${data.no_disturbance_class_id}
+  disturbance_class_name_map: ${data.disturbance_class_name_map}
+  forget_period: 365.0
+  validation_predictions_dir: ${paths.output_dir}/validation_predictions
+
+  network:
+    _target_: src.models.components.paper_sits_bert.PaperSITSBERTModel
+    # Path to the published .tar checkpoint.
+    reference_checkpoint_path: null
+
+    image_processor:
+      _target_: src.models.components.paper_sits_bert.PaperS2ImageProcessor
+
+    aggregator:
+      _target_: src.models.components.paper_sits_bert.PaperSITSBERTAggregator
+      hidden_size: 128
+      n_layers: 3
+      attention_heads: 8
+      dropout: 0.3
+      embedding_dropout: 0.2
+      sequence_length: 256
+      max_position: 1825
+
+    predictor:
+      _target_: src.models.components.heads.predictors.PaperBinaryPredictor
+      hidden_size: 128
+      disturbance_class_id: 0
+      no_disturbance_class_id: ${data.no_disturbance_class_id}
+
+  loss:
+    _target_: src.models.components.heads.losses.HardSwitchClassificationLoss
+    no_disturbance_class_id: ${data.no_disturbance_class_id}
+    forget_period: 365.0
+
+  optimizer:
+    _target_: torch.optim.Adam
+    _partial_: true
+    lr: 1e-5
+
+  scheduler: null

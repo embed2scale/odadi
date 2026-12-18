@@ -1,0 +1,55 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  - _self_
+
+task_name: dist_s1
+tags: ["dist_s1"]
+test: false
+
+# Windowed DISFOR data is already normalized from dB x 100 to dB.
+data:
+  sensors: ["s1"]
+  dataset_kind: windowed
+  days_before: 0
+  years_context: 3
+  days_context: 60
+  days_context_before: 60
+  days_context_after: 0
+  yearly_window_closed: left
+  target_sensors: ["s1"]
+  match_target_orbit: true
+  # Load the 90x90 10 m source area needed for nine overlapping 30 m model chips.
+  image_size: 90
+  importance_sampling_alpha: 0.0
+
+dist_s1:
+  output_dir: ${paths.output_dir}/dist_s1
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+
+  # DIST-S1 multi-window defaults for 1-, 2-, and 3-year anniversary windows.
+  max_pre_images_per_window: [4, 3, 3]
+  min_pre_images: 1
+
+  # Released OPERA DIST-S1 transformer and per-pixel inference settings.
+  spatial_downsample_factor: 3
+  apply_despeckling: true
+  despeckling_interpolation_method: bilinear
+  model_source: transformer_optimized
+  model_config_path: null
+  model_weights_path: null
+  memory_strategy: high
+  stride: 7
+  patch_batch_size: 32
+  device: null
+  dtype: float32
+  model_compilation: false
+  tqdm_enabled: false
+  low_confidence_threshold: 2.0 #original: 2.5
+  high_confidence_threshold: 4.5

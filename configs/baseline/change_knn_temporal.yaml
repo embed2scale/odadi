@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - change_knn_rotating
+  - /extractor: olmoearth
+  - override /data: disfor
+  - _self_
+
+task_name: change_knn_temporal
+sensors: [s2]
+data:
+  normalization_stats: null
+  image_size: ${extractor.input_size}
+  cache_sensor_timelines: false
+  shared_embedding_cache: false
+  num_workers: 4
+extractor:
+  compile_model: false
+temporal_embeddings:
+  cache_dir: ???
+  batch_size: 4
+  max_sites: null
+  evaluate: true
+change_knn_cv:
+  window_embedding_root: ${temporal_embeddings.cache_dir}

@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - _self_
+  # Extractor profiles may narrow the globally processed sensor set.
+  - extractor: ???
+  - paths: default
+  - hydra: default
+
+task_name: preprocess_embeddings
+tags: ["embeddings"]
+test: false
+source_root: ${paths.data_dir}/odadi
+output_dir: ${paths.data_dir}/disfor_embeddings
+sensors: ["s1", "s2"]
+
+# Odd output size in embedding-grid cells. One retains only the original center cell.
+saved_patch_size: 1
+# Maximum input crop shift in source pixels. Each sample uses one offset across all folds.
+random_offset: 0
+batch_size: 64
+device: auto
+output_dtype: float16
+storage_format: rumi
+seed: 0
+
+hydra:
+  job:
+    chdir: false

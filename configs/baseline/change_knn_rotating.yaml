@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - change_knn
+  - _self_
+
+task_name: change_knn_rotating
+change_knn_cv:
+  k_values: [1, 3, 5, 10, 25, 50]
+  folds: [0, 1, 2, 3, 4]
+  raw_s2_indices: false
+  context_std_floor: null
+  window_embedding_root: null
+  output_dir: ${paths.output_dir}/cross_validation
+  selection_horizon_days: 365

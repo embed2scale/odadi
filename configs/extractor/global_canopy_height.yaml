@@ -1,0 +1,7 @@
+# @package _global_
+
+sensors: ["s2"]
+
+extractor:
+  _target_: src.data.embeddings.global_canopy_height.GlobalCanopyHeightEmbeddingExtractor
+  download_dir: ${paths.data_dir}/model_weights/global_canopy_height

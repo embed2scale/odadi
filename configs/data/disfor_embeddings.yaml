@@ -1,0 +1,10 @@
+defaults:
+  - disfor
+  - _self_
+
+data_root: ${paths.data_dir}/disfor_embeddings
+# Foundation-model preprocessing is already represented in the stored embeddings.
+normalization_stats: null
+# Preload each split's embeddings once in shared memory at stored precision.
+# Disable with data.shared_embedding_cache=false to read windows from storage.
+shared_embedding_cache: true

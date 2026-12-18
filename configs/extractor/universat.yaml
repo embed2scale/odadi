@@ -1,0 +1,12 @@
+# @package _global_
+
+sensors: ["s1", "s2"]
+
+extractor:
+  _target_: src.data.embeddings.universat.UniverSatEmbeddingExtractor
+  input_size: 64
+  patch_size_meters: 40
+  model_sys_path: null
+  repo_id: g-astruc/UniverSat
+  sensors: ${sensors}
+  compile_model: "max"

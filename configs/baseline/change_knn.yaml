@@ -1,0 +1,28 @@
+# @package _global_
+defaults:
+  - /data: disfor_embeddings
+  - /paths: default
+  - /hydra: default
+  - _self_
+
+task_name: change_knn
+test: false
+tags: [baseline]
+seed: 0
+
+data:
+  sensors: [s2]
+  image_size: 1
+  importance_sampling_alpha: 0.0
+
+change_knn:
+  k: 5
+  metrics: [cosine]
+  splits: [val]
+  device: cpu
+  reference_chunk_size: 16384
+  # Includes continuous Biotic periods: age is zero throughout the evidence interval.
+  disturbance_days: 180.0
+  filter_search_config: ${paths.root_dir}/configs/optimize_binary_filter.yaml
+  operational_config: ${paths.root_dir}/configs/evaluation/operational.yaml
+  output_dir: ${paths.output_dir}/predictions

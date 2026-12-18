@@ -1,0 +1,37 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  # COLD expects the original Sentinel-2 integer scale.
+  - override /data/normalization: None
+  - _self_
+
+task_name: pyxccd
+tags: ["pyxccd", "cold"]
+test: false
+
+baseline:
+  algorithm: cold
+  output_dir: ${paths.output_dir}/pyxccd
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+  # Load only the center pixel consumed by the adapter.
+  image_size: 1
+
+  # Keep red, NIR, and SWIR1 at zero-based indices 2, 3, and 4 for
+  # getcategory_cold's disturbance/regrowth rule.
+  bands: ["B02", "B03", "B04", "B08", "B11", "B12"]
+  # DISFOR retains Sentinel-2's +1000 processing offset in stored DNs.
+  dn_offset: 1000
+  p_cg: 0.99 #original: 0.99
+  conse: 4 #original: 6
+  lam: 20.0
+  gap_days: 365.25
+  # One-based green and SWIR1 indices for COLD's internal temporal mask.
+  tmask_b1_index: 2
+  tmask_b2_index: 5
+  category_threshold: -200.0

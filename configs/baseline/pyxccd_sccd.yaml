@@ -1,0 +1,40 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  # S-CCD expects the original Sentinel-2 integer scale.
+  - override /data/normalization: None
+  - _self_
+
+task_name: pyxccd_sccd
+tags: ["pyxccd", "sccd", "online"]
+test: false
+
+baseline:
+  algorithm: sccd
+  output_dir: ${paths.output_dir}/pyxccd_sccd
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+  # Load only the center pixel consumed by the adapter.
+  image_size: 1
+
+  bands: ["B02", "B03", "B04", "B08", "B11", "B12"]
+  dn_offset: 1000
+  # All acquisitions before the second calendar-year anniversary initialize
+  # the state. Monitoring starts with the first acquisition on/after it.
+  initialization_years: 2
+  p_cg: 0.975 #original: 0.99
+  conse: 6
+  lam: 20.0
+  anomaly_pcg: 0.90
+  predictability_pcg: 0.90
+  # One-based green and SWIR1 indices for the internal temporal mask.
+  tmask_b1_index: 2
+  tmask_b2_index: 5
+  category_threshold: -200.0
+  angle_threshold_degrees: 45 #original: 45
+  trimodal: false

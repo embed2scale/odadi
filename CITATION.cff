@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: >-
+  If you use ODADi (the benchmark, the dataset, the code or the model weights),
+  please cite it as below. If you use the disturbance annotations, please also
+  cite DISFOR, listed under references, since ODADi takes them from it.
+title: "ODADi: Online Detection and Attribution of Forest Disturbances"
+type: software
+authors:
+  - family-names: Perron
+    given-names: Yohann
+  - family-names: Robert
+    given-names: Damien
+  - family-names: Viehweger
+    given-names: Jonas
+  - family-names: Hirschmugl
+    given-names: Manuela
+  - family-names: Landrieu
+    given-names: Loic
+  - family-names: Wegner
+    given-names: Jan Dirk
+license: MIT
+url: "https://embed2scale.github.io/odadi/"
+repository-code: "https://github.com/embed2scale/odadi"
+preferred-citation:
+  type: article
+  title: "ODADi: Online Detection and Attribution of Forest Disturbances"
+  authors:
+    - family-names: Perron
+      given-names: Yohann
+    - family-names: Robert
+      given-names: Damien
+    - family-names: Viehweger
+      given-names: Jonas
+    - family-names: Hirschmugl
+      given-names: Manuela
+    - family-names: Landrieu
+      given-names: Loic
+    - family-names: Wegner
+      given-names: Jan Dirk
+  journal: "Under review"
+  year: 2026
+references:
+  - type: article
+    title: "Dense labelled time-series for mapping European forest disturbance agents"
+    authors:
+      - family-names: Viehweger
+        given-names: Jonas
+      - family-names: Hirschmugl
+        given-names: Manuela
+      - family-names: Puhm
+        given-names: Martin
+      - family-names: Burtscher
+        given-names: Raphael
+      - family-names: Gallaun
+        given-names: Heinz
+      - family-names: Deutscher
+        given-names: Janik
+    journal: "Earth System Science Data Discussions"
+    year: 2026
+    doi: "10.5194/essd-2026-185"

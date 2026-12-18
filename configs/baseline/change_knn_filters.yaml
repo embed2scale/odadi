@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - change_knn
+  - _self_
+
+task_name: change_knn_filters
+prediction_path: ???
+filter_output_dir: ${paths.output_dir}/filter_evaluation
+# Set to 3 or [1,2,3,5,10] for fixed argmax filtering without fitting.
+argmax_accumulator: null

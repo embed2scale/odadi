@@ -1,0 +1,45 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - data: disfor # choose datamodule with `test_dataloader()` for evaluation
+  - logger: csv
+  - trainer: default
+  - model: StatisticalMLP_temporal
+  - paths: default
+  - hydra: default
+  - experiment: null
+
+task_name: "eval"
+
+tags: ["dev"]
+
+# seed for random number generators in pytorch, numpy and python.random
+seed: null
+
+# Use validate to persist validation predictions and event-horizon metrics.
+evaluation_stage: test
+
+# Weights to evaluate: a model.safetensors file or a checkpoint (.ckpt, .pt).
+ckpt_path: null
+# Load checkpoints without unpickling Python objects. Lightning checkpoints from
+# training store optimizer factories and load only with false. Unpickling can run
+# arbitrary code, so set false only for checkpoints you trust. Ignored for
+# .safetensors files.
+checkpoint_weights_only: true
+
+# Released weights, used instead of ckpt_path when name is set. name is a model
+# folder of the weights repository. repo_id can also be a local directory with
+# the same layout. Pin revision to a commit for reproducible runs.
+pretrained:
+  name: null
+  fold: ${data.fold_id}
+  revision: null
+  repo_id: embed2scale/odadi
+
+# Alert-filter thresholds for dense operational testing:
+#   auto        pretrained when pretrained.name is set, refit otherwise
+#   refit       fit them on train-split predictions, as at the end of training
+#   pretrained  reuse the binary_filter.json shipped with pretrained.name
+#   <path>      reuse a saved binary_filter.json or optimized_binary_filter.json
+binary_filter: auto

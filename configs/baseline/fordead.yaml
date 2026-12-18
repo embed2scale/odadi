@@ -1,0 +1,30 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  - override /data/normalization: disfor_physical
+  - _self_
+
+task_name: fordead
+tags: ["fordead"]
+test: false
+
+fordead:
+  output_dir: ${paths.output_dir}/fordead
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+
+  spectral_index: CRSWIR
+  history_years: 2
+  harmonic_order: 2
+  threshold: 0.28
+  nmax_anomaly: 3
+  definitive_anomaly: false
+  min_history_observations: 10
+  invalid_crswir_range: [0.25, 2.0]
+  # FORDEAD's published blue threshold (700 DN / 10000 = 0.07 surface reflectance).
+  cloud_shadow_b02_threshold: 0.07

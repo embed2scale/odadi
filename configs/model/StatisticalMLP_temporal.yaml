@@ -1,0 +1,64 @@
+# @package _global_
+
+data:
+  sensors:
+  - s2
+  image_size: 1
+model:
+  _target_: src.models.disfor_module.DisforLitModule
+  compile: false
+  disturbance_classes: ${data.num_disturbance_classes}
+  no_disturbance_class_id: ${data.no_disturbance_class_id}
+  disturbance_class_name_map: ${data.disturbance_class_name_map}
+  validation_predictions_dir: ${paths.output_dir}/validation_predictions
+  network:
+    _target_: src.models.components.disfor_model.DisforModel
+    image_processors:
+      s2:
+        _target_: src.models.components.image_processors.NDVIImageProcessor
+        sensor: s2
+        center_pixel_only: true
+        output_dim: 32
+        hidden_dims: []
+        dropout: 0.0
+    aggregator:
+      _target_: src.models.components.aggregators.StatisticalAggregator
+      statistics:
+      - mean
+      - std
+      position_embedding: null
+      pre_mlp_input_dim: ${model.network.image_processors.s2.output_dim}
+      pre_mlp_output_dim: 64
+      pre_mlp_hidden_dims:
+      - 64
+      post_mlps_output_dim: 64
+      post_mlps_hidden_dims: []
+      share_mlp_recent_context: false
+      dropout: 0.0
+    predictor:
+      _target_: src.models.components.heads.predictors.MLPDisforPredictor
+      trunk_output_dim: 128
+      disturbance_classes: ${data.num_disturbance_classes}
+      trunk_hidden_dims:
+      - 128
+      head_hidden_dims: []
+      absolute_date_embedding:
+        _target_: src.models.components.dl_blocks.OneDPositionalEmbedding
+        output_dim: 16
+        min_period: 15.0
+        max_period: 365.2425
+        noise_std: 0.0
+        clamp_positions: false
+        wrap_above_period: true
+      dropout: 0.0
+  loss:
+    _target_: src.models.components.heads.losses.HardSwitchClassificationLoss
+    no_disturbance_class_id: ${data.no_disturbance_class_id}
+    disturbance_weight: 1.0
+    forget_period: 365.0
+  optimizer:
+    _target_: torch.optim.AdamW
+    _partial_: true
+    lr: 0.0001
+    weight_decay: 0.1
+  scheduler: null

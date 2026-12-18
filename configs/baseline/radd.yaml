@@ -1,0 +1,33 @@
+# @package _global_
+
+defaults:
+  - /data: disfor
+  - /paths: default
+  - /hydra: default
+  - _self_
+
+task_name: radd
+tags: ["radd"]
+test: false
+
+radd:
+  output_dir: ${paths.output_dir}/radd
+  splits: ["val"]
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+
+  band_mode: both
+  history_years: 2
+  formula: "response ~ harmon"
+  order: 1
+  pdfsd: [2.0, -4.0, 2.0]
+  dist_nf: null
+  bwf: [0.1, 0.9]
+  pnf_min: 0.70 #original: 0.75
+  low_confidence_threshold: 0.85
+  confirmation_threshold: 0.95 #original: 0.975
+  confirmation_window_days: 30 #original: 90
+  residuals: false
+  min_history_observations: 3
+  variance_floor: 1.0e-6

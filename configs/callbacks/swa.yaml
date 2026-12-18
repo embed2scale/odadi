@@ -1,0 +1,7 @@
+defaults:
+  - default
+  - _self_
+
+swa:
+  _target_: src.utils.weight_averaging.LastEpochWeightAveraging
+  last_epochs: 5

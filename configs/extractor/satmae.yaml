@@ -1,0 +1,10 @@
+# @package _global_
+
+sensors: ["s2"]
+
+extractor:
+  _target_: src.data.embeddings.satmae.SatMAEEmbeddingExtractor
+  model_name: mae_vit_base_patch16
+  checkpoint_path: null
+  model_sys_path: null
+  compile_model: true
