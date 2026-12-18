@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODADi — Online Detection &amp; Attribution of Forest Disturbances</title>
+  <meta name="description" content="ODADi: 6.5M Sentinel-1/2 images across 3,777 European sites for joint online forest disturbance detection and 6-class attribution." />
+  <link rel="stylesheet" href="style.css?v=authors1" />
+</head>
+<body class="theme-dark">
+  <!-- Satellite backdrop -->
+  <div class="topo-bg" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 22" width="28" height="17" fill="none">
+            <path d="M2 15H7.5L11 3.5L14 18.5L17 10L20 15H24.5L28 11L31.5 16.5L34.5 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ODADi</span>
+      </a>
+      <button class="menu-toggle nav-gh" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" class="nav-pill" aria-label="Primary">
+        <a href="#examples">Real Examples</a>
+        <a href="#dossier">Benchmark</a>
+        <a href="#pipeline">Online RNN</a>
+        <a href="#leaderboard">Results</a>
+        <a href="#gfm">GFM Probe</a>
+        <a href="#scale">Efficiency</a>
+        <a href="#cite">Cite</a>
+      </nav>
+      <div class="topbar-right">
+        <a class="nav-gh" href="https://github.com/embed2scale/odadi" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <button id="theme-switch" class="theme-btn" type="button" aria-label="Switch color theme" title="Toggle Dark Observatory / Light Atlas">
+          <span class="t-icon t-sun">&#9728;</span>
+          <span class="t-icon t-moon">&#9790;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO: LIVE REAL-IMAGERY OBSERVATORY ==================== -->
+    <section class="hero">
+      <div class="hero-grid">
+        <!-- Left: Editorial Title & Pitch -->
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot"></span>
+            <span>6.5M SENTINEL-1/2 IMAGES &middot; 3,777 EUROPEAN SITES</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-code">ODADi</span>
+            <em>Online Detection &amp; Attribution</em> of Forest Disturbances
+          </h1>
+
+          <p class="hero-sub">
+            Satellite streams arrive every few days—forest alerts shouldn't wait a year.
+            We introduce the first open deep learning benchmark and a 350k-parameter recurrent pipeline that
+            spots disturbances <strong>3.8&times; faster</strong> than NRT detectors and names
+            <strong>6 causes 23&times; faster</strong> than annual maps.
+          </p>
+
+          <div class="authors-block">
+            <div class="authors-row">
+              <span><a href="https://yohannperron.github.io/WebPage/">Yohann Perron</a><sup>*,1,2</sup></span>
+              <span><a href="https://drprojects.github.io/">Damien Robert</a><sup>*,1</sup>
+                <a href="mailto:damien.robert@uzh.ch" aria-label="Email Damien Robert" title="damien.robert@uzh.ch">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="m3 6 9 7 9-7"/>
+                  </svg>
+                </a></span>
+              <span><a href="https://www.joanneum.at/en/people/jonas-viehweger-msc/">Jonas Viehweger</a><sup>3,4</sup></span>
+              <span><a href="https://online.uni-graz.at/kfu_online/wbForschungsportal.cbShowPortal?pPersonNr=51662">Manuela Hirschmugl</a><sup>3,4</sup></span>
+              <span><a href="https://loiclandrieu.com/">Loic Landrieu</a><sup>2</sup></span>
+              <span><a href="https://dm3l.uzh.ch/workgroup/wegner/home">Jan Dirk Wegner</a><sup>1</sup></span>
+            </div>
+            <div class="affils-row">
+              <span><sup>1</sup>University of Zurich</span>
+              <span><sup>2</sup>Ecole Nationale des Ponts et Chaussées</span>
+              <span><sup>3</sup>Karl-Franzens-Universität Graz</span>
+              <span><sup>4</sup>Joanneum Research</span>
+              <span><sup>*</sup>Equal contribution</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-glow" href="paper.pdf" target="_blank" rel="noopener">Paper ↗</a>
+            <a class="btn btn-glass" href="https://github.com/embed2scale/odadi" target="_blank" rel="noopener">Code</a>
+            <a class="btn btn-glass" href="#dossier">Data</a>
+            <a class="btn btn-glass" href="#cite">BibTeX</a>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi">
+              <div class="kpi-val" data-count="13" data-suffix=" d">13 d</div>
+              <div class="kpi-lbl">Median lag <span>(vs 50 d FORDEAD)</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val" data-count="74.3" data-dec="1" data-suffix="%">74.3%</div>
+              <div class="kpi-lbl">UniverSat S2 F1@1y <span>(+8.3 pts)</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val" data-count="67.6" data-dec="1" data-suffix="%">67.6%</div>
+              <div class="kpi-lbl">OlmoEarth S2 mF1 <span>(vs 29.9% EFDA)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: LIVE REAL-IMAGERY VIEWER HOTSPOT STAGE -->
+        <div class="hero-stage" id="hero-stage">
+          <div class="stage-chrome">
+            <div class="stage-chrome-left">
+              <span class="rec-dot"></span>
+              <span class="stage-feed-id" id="stage-feed-id">32UNC &middot; HARZ BARK BEETLE</span>
+            </div>
+            <div class="stage-chrome-right">
+              <button type="button" class="stage-ctrl" id="stage-play" aria-label="Toggle timelapse">Pause</button>
+            </div>
+          </div>
+
+          <!-- Interactive Real Sentinel-2 (left) vs S2 + ODADi Predictions (right) Wipe Viewport -->
+          <div class="stage-viewport stage-viewport-hd" id="stage-viewport" role="slider" tabindex="0" aria-label="Compare satellite imagery and predictions" aria-valuemin="4" aria-valuemax="96">
+            <img id="stage-img-base" fetchpriority="high" class="stage-img stage-img-smooth" src="assets/scenes/harz_before.jpg" alt="Real Sentinel-2 imagery" />
+            <div class="stage-clip" id="stage-clip">
+              <img id="stage-img-pred" class="stage-img stage-img-pred hidden" alt="Real ODADi dense 10m attributed prediction" />
+            </div>
+            <!-- Animated orbital scanline / drag divider -->
+            <div class="stage-scanline" id="stage-scanline">
+              <div class="stage-handle" title="Drag to compare"><span>&harr;</span></div>
+            </div>
+
+            <!-- Corner Telemetry Badges -->
+            <div class="stage-tag tag-tl" id="stage-label-left">SENTINEL-2 &middot; 2018</div>
+            <div class="stage-tag tag-tr" id="stage-label-right">REFERENCE (2018)</div>
+
+            <!-- Live Alert Toast -->
+            <div class="stage-toast" id="stage-toast">
+              <span class="toast-dot" id="toast-dot"></span>
+              <div>
+                <div class="toast-title" id="toast-title">2018 &middot; REFERENCE IMAGE</div>
+                <div class="toast-sub" id="toast-sub">Germany &middot; 51.72&deg;N, 10.37&deg;E &middot; Healthy forest canopy prior to disturbance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Progression Date Stepper -->
+          <div class="stage-timeline" id="stage-timeline">
+            <span class="st-lbl">TIME</span>
+            <div class="st-steps" id="st-steps"></div>
+          </div>
+
+          <!-- Color Legend for the 6 Attributed Classes -->
+          <div class="stage-legend">
+            <span><i style="background:var(--c-wildfire)"></i>Wildfire</span>
+            <span><i style="background:var(--c-wind)"></i>Wind</span>
+            <span><i style="background:var(--c-biotic)"></i>Biotic</span>
+            <span><i style="background:var(--c-salvage)"></i>Salvage</span>
+            <span><i style="background:var(--c-clearcut)"></i>Clear cut</span>
+            <span><i style="background:var(--c-thinning)"></i>Thinning</span>
+          </div>
+
+          <!-- 4 Iconic Real European Hotspot Switchers -->
+          <div class="stage-thumbs stage-thumbs-4" id="stage-thumbs" role="group" aria-label="Choose real European forest hotspot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REAL EXAMPLES: 6-AGENT SPATIAL COMPARATOR ==================== -->
+    <section class="sec" id="examples">
+      <div class="sec-head reveal">
+        <div class="sec-num">01 / REAL EXAMPLES</div>
+        <h2>From single-pixel supervision to sharp 10 m maps.</h2>
+        <p class="sec-lead">
+          The maps show two months of predictions (Figure 4). Each percentage is OlmoEarth S2’s <strong>one-year F1 score</strong> for that cause across five folds. F1 balances precision and recall. Median lag measures the time to a correctly attributed alert (Table A7).
+        </p>
+      </div>
+
+      <!-- 6-card interactive gallery of real chips -->
+      <div class="chip-gallery reveal slides" data-label="Example" id="chip-gallery"></div>
+    </section>
+
+    <!-- ==================== BENCHMARK FIELD DOSSIER ==================== -->
+    <section class="sec sec-tint" id="dossier">
+      <div class="sec-head reveal">
+        <div class="sec-num">02 / THE ODADi BENCHMARK</div>
+        <h2>6.5 million Sentinel images cover 3,777 forest sites across Europe.</h2>
+        <p class="sec-lead">
+          Starting from DISFOR expert labels, we re-dated <strong>760 disturbances (32%)</strong>—moving 600 earlier by a
+          median of <strong>25 days</strong> using winter snow imagery—expanded patches from 32&times;32 to
+          <strong>252&times;252 px</strong> co-registered S1+S2 streams, and built leak-free 5-fold spatial cross-validation.
+        </p>
+      </div>
+
+      <div class="dossier-stage reveal" id="dossier-stage">
+        <figure class="dossier-fig">
+          <img loading="lazy" width="1553" height="799" data-src="assets/fig_a3_europe.png" alt="Geographic distribution of 3,777 ODADi locations across Europe by disturbance class" />
+        </figure>
+        <div class="dossier-facts slides" data-label="Site detail">
+          <div class="dossier-fact"><strong>3,777 SITES &middot; 252&times;252 PX</strong>Each site covers 2.52 &times; 2.52 km. The co-registered archives span 3 Oct 2014 to 1 Jan 2026 for Sentinel-1 (VV/VH) and 4 Jul 2015 to 31 Dec 2025 for Sentinel-2 (12 bands + SCL).</div>
+          <div class="dossier-fact"><strong>LEAK-FREE 5-FOLD SPATIAL CV</strong>Connected components group overlapping patches, same-storm polygons, and 5 km same-day events into the same fold.</div>
+          <div class="dossier-fact"><strong>REGIONAL SPECIALIZATION</strong>Wildfire concentrates in Iberia, Biotic &amp; Salvage in Germany/Czechia, and Clear cut &amp; Thinning in Sweden/Finland.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== METHOD + STREAMING FILTER SIMULATOR ==================== -->
+    <section class="sec" id="pipeline">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 / ONLINE RECURRENT PIPELINE</div>
+        <h2>From a satellite observation to a forest alert.</h2>
+        <p class="sec-lead">Select a stage to see how the model processes each new satellite pass.</p>
+      </div>
+
+      <div class="pipe-track reveal slides" data-label="Stage" role="group" aria-label="Pipeline stages">
+        <button type="button" class="pipe-card" aria-pressed="false" aria-controls="sequence" data-stage="encoding">
+          <span class="pipe-idx">STAGE 01</span>Image encoder
+        </button>
+        <div class="pipe-arrow" aria-hidden="true"><span></span></div>
+        <button type="button" class="pipe-card" aria-pressed="false" aria-controls="sequence" data-stage="memory">
+          <span class="pipe-idx">STAGE 02</span>Recurrent memory
+        </button>
+        <div class="pipe-arrow" aria-hidden="true"><span></span></div>
+        <button type="button" class="pipe-card" aria-pressed="false" aria-controls="sequence" data-stage="contrast">
+          <span class="pipe-idx">STAGE 03</span>Year-over-year comparison
+        </button>
+        <div class="pipe-arrow" aria-hidden="true"><span></span></div>
+        <button type="button" class="pipe-card" aria-pressed="true" aria-controls="confirmation" data-stage="confirmation">
+          <span class="pipe-idx">STAGE 04</span>Confirmation filter
+        </button>
+      </div>
+
+      <div class="pipe-details">
+        <div class="panel" id="sequence" hidden>
+          <div class="sequence-header">
+            <span>Clear cut · Site 377 · <span id="sequence-date"></span></span>
+            <button type="button" class="stage-ctrl" id="sequence-play">Play</button>
+          </div>
+          <div class="sequence-grid">
+            <div>
+              <article id="memory" hidden>
+                <h3>One update per observation</h3>
+                <p>Follow the highlighted GRU cell. At each pass, it combines the previous state with 32 projected features and the timing of the observation. The updated 256-value state moves forward along the arrows.</p>
+              </article>
+              <article id="contrast" hidden>
+                <h3>Two states, one prediction</h3>
+                <p>The head pairs today’s GRU state with the state closest to one year earlier to predict the cause. Drag the divider to compare the selected passes from each year.</p>
+              </article>
+              <div id="sequence-strip" aria-label="Selected observations from 2017 and 2018" role="group">
+                <div class="year-link" aria-hidden="true"><span>Prediction head</span></div>
+              </div>
+              <div class="sequence-years"><span>2017</span><span>2018</span></div>
+              <small>Select a date · E = encoder · Schematic adapted from Figure 2</small>
+            </div>
+            <div>
+              <div class="feature-pair">
+                <figure><img alt="Sentinel-2 RGB patch"><figcaption>RGB</figcaption></figure>
+                <figure><img alt="UniverSat feature map in three PCA colors"><figcaption>UniverSat PCA</figcaption></figure>
+              </div>
+              <div class="compare-years" hidden>
+                <div class="year-pair">
+                  <img alt="Site 377 in 2018"><img alt="Site 377 in 2017">
+                  <span>2017</span><span>2018</span>
+                  <input type="range" min="0" max="100" value="50" aria-label="Reveal the 2017 image over 2018">
+                </div>
+                <div class="pill-group" id="feature-mode">
+                  <button type="button" aria-pressed="true">PCA</button>
+                  <button type="button" aria-pressed="false">RGB</button>
+                </div>
+              </div>
+              <small>RGB shows the Sentinel-2 image. PCA maps the first three principal components of UniverSat’s 768 features to color, using the same scale across dates.</small>
+            </div>
+          </div>
+        <details hidden><summary>Separate wildfire example · Site 1751</summary><div class="stage-demo">
+          <figure class="pass-image">
+            <img id="pass-frame" alt="Selected Sentinel-2 observation at site 1751">
+            <figcaption id="pass-date"></figcaption>
+          </figure>
+          <div>
+            <h3>Follow seven consecutive passes</h3>
+            <p>Each pass updates the GRU’s 256-value memory using the image, season and time since the previous pass. Step through the observations to see how UniverSat S2’s wildfire prediction changes.</p>
+            <div id="passes" role="group" aria-label="Select a satellite pass"></div>
+            <div class="prediction">Wildfire probability <output id="pass-score"></output></div>
+          </div>
+        </div></details>
+
+        </div>
+        <article class="panel" id="confirmation">
+          <div class="panel-head">
+            <div>
+              <h3>Alert filter simulator</h3>
+              <p class="panel-sub">Try a simulated sequence. Each pass above the probability threshold adds one to the counter. Other passes subtract one, down to zero. An alert fires when the counter reaches the confirmation count.</p>
+            </div>
+            <div class="sim-head-actions">
+              <div class="pill-group" id="sim-scenarios">
+                <button type="button" data-sc="wind" class="active">Windthrow + Spike</button>
+                <button type="button" data-sc="biotic">Gradual Bark Beetle</button>
+                <button type="button" data-sc="clean">Cloud Artifacts</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <label class="sim-slider">
+              <div><span>Probability threshold <code>&eta;<sub>c</sub></code></span><strong id="sim-eta-v">0.50</strong></div>
+              <input type="range" id="sim-eta" min="0.1" max="0.9" step="0.1" value="0.5" />
+            </label>
+            <label class="sim-slider">
+              <div><span>Confirmation count <code>&mu;<sub>c</sub></code></span><strong id="sim-mu-v">2</strong></div>
+              <input type="range" id="sim-mu" min="1" max="6" step="1" value="2" />
+            </label>
+            <div class="sim-status" id="sim-status"></div>
+          </div>
+
+          <div id="sim-chart" class="sim-chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD & PARETO ==================== -->
+    <section class="sec sec-tint" id="leaderboard">
+      <div class="sec-head reveal">
+        <div class="sec-num">04 / BENCHMARK RESULTS</div>
+        <h2>Beating all 12 NRT detectors on speed and accuracy—while naming the cause.</h2>
+        <p class="sec-lead">
+          5-fold pooled evaluation across 3,761 European locations (2,380 disturbances). Our UniverSat S2 GRU beats
+          FORDEAD by <strong>+13.0 F1@60d</strong> and cuts median lag from <strong>50 d &rarr; 13 d</strong> (47 d &rarr; 5 d on shared detections).
+        </p>
+      </div>
+
+      <!-- Interactive Table 1 -->
+      <div class="panel reveal">
+        <div class="panel-head table-head">
+          <div>
+            <h3>Table 1 — NRT Detection &amp; Attribution Leaderboard</h3>
+            <p class="panel-sub">Filter by modality or click a metric header to sort. <code>&#10052;</code> denotes frozen pretrained encoders.</p>
+          </div>
+          <button type="button" id="expand-table" aria-haspopup="dialog" aria-label="Expand leaderboard in landscape" title="Expand leaderboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+            </svg>
+          </button>
+          <div class="pill-group" id="tbl-filter">
+            <button type="button" data-f="s2" class="active">S2</button>
+            <button type="button" data-f="s1s2">S1+S2</button>
+            <button type="button" data-f="s1">S1</button>
+            <button type="button" data-f="all">All</button>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="tbl-main"></table></div>
+        <button type="button" class="btn btn-glass compact-toggle" id="more-models" aria-controls="tbl-main" aria-expanded="false">Show all models</button>
+        <p class="footnote">
+          Scores in %. Lag: median days to matched detection alert at 1y (excluding gradual Biotic).
+          <sup>&dagger;</sup>Annual 30 m map (EFDA covers 3 classes; relabeling OlmoEarth S2 to those 3 classes reaches 75.0%).
+          <sup>&ddagger;</sup>Evaluated on 3,547 sites with 2-year disturbance-free history.
+        </p>
+      </div>
+
+      <dialog id="landscape" aria-labelledby="landscape-title">
+        <div class="landscape-view">
+          <div class="landscape-bar">
+            <h3 id="landscape-title">Leaderboard</h3>
+            <form method="dialog"><button class="btn btn-glass">Close ×</button></form>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Speed-Accuracy Pareto + Per-Class Breakdown -->
+      <div class="two-col">
+        <div class="panel reveal">
+          <div class="panel-head panel-head-col">
+            <h3>Speed–Accuracy Pareto Frontier (Fig. 3)</h3>
+            <p class="panel-sub">Sweeping alert filter thresholds on fold 0. Our UniverSat S2 RNN dominates every baseline configuration for all lags &ge; 15 days.</p>
+          </div>
+          <a class="plot" href="paper.pdf#page=6"><img loading="lazy" width="1200" height="790" src="assets/pareto.png" alt="Detection F1 versus median lag on fold 0"></a>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-head">
+            <div>
+              <h3>Per-Class Attribution (Table A7)</h3>
+              <p class="panel-sub">5-fold pooled F1 and median correct-agent lag across the 6 classes.</p>
+            </div>
+            <div class="pill-group" id="pc-seg">
+              <button type="button" data-m="f1_1y" class="active">F1 @1y</button>
+              <button type="button" data-m="f1_60d">F1 @60d</button>
+              <button type="button" data-m="lag">Lag (d)</button>
+            </div>
+          </div>
+          <div id="chart-perclass" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GFM PROBING BENCHMARK ==================== -->
+    <section class="sec" id="gfm">
+      <div class="sec-head reveal">
+        <div class="sec-num">05 / GEOSPATIAL FOUNDATION MODEL PROBE</div>
+        <h2>A parameter-free kNN probe ranks GFMs much like a trained RNN.</h2>
+        <p class="sec-lead">
+          A zero-parameter <strong>kNN probe</strong> on 30-day feature differences ranks the 7 frozen GFMs almost
+          identically to our trained RNN. Native temporal embeddings boost both UniverSat and OlmoEarth, while
+          raw S2 bands + indices still beat 4 of 7 GFMs on detection.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel reveal">
+          <div class="panel-head">
+            <div>
+              <h3>kNN Probe vs Trained RNN (Table 2)</h3>
+              <p class="panel-sub">Frozen representations evaluated with zero learned parameters vs GRU.</p>
+            </div>
+            <div class="pill-group" id="knn-seg">
+              <button type="button" data-k="m60" class="active">Attrib @60d</button>
+              <button type="button" data-k="m1y">Attrib @1y</button>
+              <button type="button" data-k="f60">Det @60d</button>
+              <button type="button" data-k="f1y">Det @1y</button>
+            </div>
+          </div>
+          <div id="chart-knn" class="svg-box"></div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-head">
+            <div>
+              <h3>Low-Data Label Efficiency (Fig. A9)</h3>
+              <p class="panel-sub">Frozen UniverSat S2 vs Raw S2 MLP from 200 (7%) to 3,053 (100%) sites.</p>
+            </div>
+          </div>
+          <a class="plot" href="paper.pdf#page=24"><img loading="lazy" width="1190" height="1020" src="assets/labels.png" alt="Detection and attribution scores by training set size, fold 0"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTINENTAL COST ==================== -->
+    <section class="sec sec-tint" id="scale">
+      <div class="sec-head reveal">
+        <div class="sec-num">06 / MAPPING EFFICIENCY</div>
+        <h2>Built to run across 160 million hectares of European forest.</h2>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head panel-head-col">
+          <h3>European Forest Update Cost (Table A9)</h3>
+          <p class="panel-sub">Estimated cost of one full 10 m update pass over 160M ha on 1&times; NVIDIA A100 80 GB with UniverSat S2.</p>
+        </div>
+        <div id="chart-cost" class="cost-wrap"></div>
+        <div class="cost-cards">
+          <div class="cost-mini"><strong>55.3 <span>GPU-h</span></strong><small>2.3 days on 1&times; A100</small></div>
+          <div class="cost-mini"><strong>5.5&times; <span>faster</span></strong><small>2 imgs/update vs 11</small></div>
+          <div class="cost-mini"><strong>8.2 <span>TB</span></strong><small>FP16 hidden state across Europe</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CITATION ==================== -->
+    <section class="sec" id="cite">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <div>
+            <div class="sec-num">07 / CITATION</div>
+            <h3>Cite ODADi</h3>
+          </div>
+          <button type="button" class="btn btn-glow btn-sm" data-copy-target="bib-odadi">Copy BibTeX</button>
+        </div>
+        <button type="button" class="compact-toggle bib-toggle" aria-controls="bib-odadi" aria-expanded="false">View BibTeX</button>
+        <pre class="bib-box" id="bib-odadi">@article{perron2026odadi,
+  title={{ODADi}: Online Detection and Attribution of Forest Disturbances},
+  author={Perron, Yohann and Robert, Damien and Viehweger, Jonas and Hirschmugl, Manuela and Landrieu, Loic and Wegner, Jan Dirk},
+  journal={Under review},
+  year={2026},
+}</pre>
+
+        <div class="panel-head" style="margin-top:22px">
+          <div>
+            <h3>DISFOR Annotations</h3>
+            <p class="panel-sub">ODADi builds on the expert annotations of DISFOR; please also cite:</p>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" data-copy-target="bib-disfor">Copy DISFOR BibTeX</button>
+        </div>
+        <button type="button" class="compact-toggle bib-toggle" aria-controls="bib-disfor" aria-expanded="false">View BibTeX</button>
+        <pre class="bib-box" id="bib-disfor">@article{viehweger2026dense,
+  title={Dense labelled time-series for mapping European forest disturbance agents},
+  author={Viehweger, Jonas and Hirschmugl, Manuela and Puhm, Martin and Burtscher, Raphael and Gallaun, Heinz and Deutscher, Janik},
+  journal={Earth System Science Data Discussions},
+  year={2026},
+}</pre>
+      </div>
+
+      <footer class="foot">
+        <span><strong>ODADi</strong> &middot; Contains modified Copernicus Sentinel data [2014–2026]</span>
+        <span>
+          <a href="https://github.com/embed2scale/odadi" target="_blank" rel="noopener">GitHub</a>
+          &middot;
+          <a href="#top">Back to top &uarr;</a>
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js?v=sim-first"></script>
+</body>
+</html>
