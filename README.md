@@ -18,7 +18,7 @@ This repository holds the code that goes with the benchmark:
 | | |
 | --- | --- |
 | Website | https://embed2scale.github.io/odadi/ |
-| Paper | arXiv, coming soon |
+| Paper | [arXiv:2612.29827](https://arxiv.org/abs/2612.29827) |
 | Dataset | https://huggingface.co/datasets/embed2scale/odadi |
 | Model weights | https://huggingface.co/embed2scale/odadi |
 | Collection | https://huggingface.co/collections/embed2scale/odadi |
@@ -329,7 +329,7 @@ use the disturbance annotations, cite DISFOR as well, since ODADi takes them fro
 @article{perron2026odadi,
   title={{ODADi}: Online Detection and Attribution of Forest Disturbances},
   author={Perron, Yohann and Robert, Damien and Viehweger, Jonas and Hirschmugl, Manuela and Landrieu, Loic and Wegner, Jan Dirk},
-  journal={Under review},
+  journal={arXiv preprint arXiv:2612.29827},
   year={2026},
 }
 

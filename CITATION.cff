@@ -37,7 +37,12 @@ preferred-citation:
       given-names: Loic
     - family-names: Wegner
       given-names: Jan Dirk
-  journal: "Under review"
+  journal: "arXiv preprint arXiv:2612.29827"
+  url: "https://arxiv.org/abs/2612.29827"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.29827"
+      description: arXiv identifier
   year: 2026
 references:
   - type: article
