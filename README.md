@@ -37,35 +37,32 @@ as the images arrive, and for naming their cause. A model reads the Sentinel-1 a
 images of a forest location one acquisition at a time, and must raise an alert soon after a
 disturbance starts, with the right class:
 
-<div align="center">
+<p align="center">
+<img src="media/icon_ClearCut.png" height="26" align="middle" alt=""> Clear cut &nbsp;&nbsp;
+<img src="media/icon_Thinning.png" height="26" align="middle" alt=""> Thinning &nbsp;&nbsp;
+<img src="media/icon_Salvage.png" height="26" align="middle" alt=""> Salvage &nbsp;&nbsp;
+<img src="media/icon_Wildfire.png" height="26" align="middle" alt=""> Wildfire &nbsp;&nbsp;
+<img src="media/icon_Wind.png" height="26" align="middle" alt=""> Wind &nbsp;&nbsp;
+<img src="media/icon_Biotic.png" height="26" align="middle" alt=""> Biotic
+</p>
 
-| <img src="media/icon_ClearCut.png" height="32"><br>Clear cut | <img src="media/icon_Thinning.png" height="32"><br>Thinning | <img src="media/icon_Salvage.png" height="32"><br>Salvage | <img src="media/icon_Wildfire.png" height="32"><br>Wildfire | <img src="media/icon_Wind.png" height="32"><br>Wind | <img src="media/icon_Biotic.png" height="32"><br>Biotic |
-|:---:|:---:|:---:|:---:|:---:|:---:|
+<img src="media/wildfire_timelapse.gif" align="right" width="340" hspace="12" alt="Sentinel-2 time-lapse of a wildfire, with the alert raised once the burn shows">
 
-</div>
+**ODADi in numbers**
 
-<table>
-<tr>
-<td width="42%" align="center"><img src="media/wildfire_timelapse.gif" width="100%" alt="Sentinel-2 time-lapse of a wildfire with the alert"></td>
-<td>
-
-| ✨ ODADi in numbers ✨ |
-|:---|
-| 🌍 **3777** forest locations across Europe, followed for several years |
-| 🛰️ **5.0 M** Sentinel-1 and **1.5 M** Sentinel-2 images |
-| 🏷️ **6** disturbance causes, annotated by experts ([DISFOR](https://huggingface.co/datasets/JR-DIGITAL/DISFOR)) |
-| 🦋 a **350k**-parameter recurrent pipeline |
-| ⚡ median alert lag of **13 days** for our best model, against 50 for FORDEAD, the strongest baseline |
-| 🤖 **16** released models, each trained on **5** folds |
-
-</td>
-</tr>
-</table>
+🌍 **3777** forest locations across Europe, followed for several years<br>
+🛰️ **5.0 M** Sentinel-1 and **1.5 M** Sentinel-2 images<br>
+🏷️ **6** disturbance causes, annotated by experts ([DISFOR](https://huggingface.co/datasets/JR-DIGITAL/DISFOR))<br>
+🦋 a **350k**-parameter recurrent pipeline<br>
+⚡ median alert lag of **13 days** for our best model, against 50 for FORDEAD, the strongest baseline<br>
+🤖 **16** released models, each trained on **5** folds
 
 The benchmark also tests geospatial foundation models (GFMs): their frozen features feed our
 pipeline and a kNN probe. This repository holds the data loaders, the recurrent pipeline, the
 GFM feature extractors, the near-real-time baselines and the evaluation that turns predictions
 into alerts and scores them.
+
+<br clear="right">
 
 ## 📰 News
 
@@ -78,10 +75,14 @@ Install [uv](https://docs.astral.sh/uv/), then evaluate a released model on fold
 commands. The 1 px version of the dataset (about 2.4 GB) is all the raw-band models need.
 
 ```bash
+# Install (Python 3.12, PyTorch with CUDA 12.8)
 git clone https://github.com/embed2scale/odadi && cd odadi
-uv sync --locked                                                       # Python 3.12, PyTorch with CUDA 12.8
-uv run python scripts/download_data.py --data-root data/odadi --size 1  # images + DISFOR labels
+uv sync --locked
 
+# Download the 1 px images and the DISFOR labels
+uv run python scripts/download_data.py --data-root data/odadi --size 1
+
+# Evaluate the released raw Sentinel-2 model on fold 0
 uv run python src/eval.py model=rnn_dense data=rnn_dense trainer=gpu \
   data.data_root=data/odadi data.fold_id=0 'data.sensors=[s2]' data.t_end=60 \
   pretrained.name=gru-mlp-raw-s2
@@ -107,14 +108,15 @@ directory or on `PYTHONPATH`.
 
 ## 📚 Documentation
 
-| | Guide | Covers |
-|:---:|---|---|
-| 🗂️ | [Data](docs/data.md) | Download all or part of the dataset, the three crop sizes, the file layout, the labels |
-| 🤖 | [Pretrained models](docs/pretrained.md) | Load the 16 released models, evaluate them, reproduce a row of the results table |
-| 🧠 | [GFM embeddings](docs/embeddings.md) | Compute the features of the 8 foundation models |
-| 🏋️ | [Training](docs/training.md) | Train the recurrent pipeline on bands or embeddings |
-| 📏 | [Evaluation and baselines](docs/evaluation.md) | Score checkpoints, tune the near-real-time baselines, run the kNN probe, pool folds |
-| ⚙️ | [Model defaults](docs/model_defaults.md) | Scoring protocol and default settings |
+- **[Data](docs/data.md)**: download all or part of the dataset, the three crop sizes, the file
+  layout, the labels
+- **[Pretrained models](docs/pretrained.md)**: load the 16 released models, evaluate them,
+  reproduce a row of the results table
+- **[GFM embeddings](docs/embeddings.md)**: compute the features of the 8 foundation models
+- **[Training](docs/training.md)**: train the recurrent pipeline on bands or embeddings
+- **[Evaluation and baselines](docs/evaluation.md)**: score checkpoints, tune the near-real-time
+  baselines, run the kNN probe, pool folds
+- **[Model defaults](docs/model_defaults.md)**: scoring protocol and default settings
 
 <details>
 <summary><b>🧩 Repository layout</b></summary>
