@@ -37,32 +37,39 @@ as the images arrive, and for naming their cause. A model reads the Sentinel-1 a
 images of a forest location one acquisition at a time, and must raise an alert soon after a
 disturbance starts, with the right class:
 
+<br>
+
 <p align="center">
-<img src="media/icon_ClearCut.png" height="26" align="middle" alt=""> Clear cut &nbsp;&nbsp;
-<img src="media/icon_Thinning.png" height="26" align="middle" alt=""> Thinning &nbsp;&nbsp;
-<img src="media/icon_Salvage.png" height="26" align="middle" alt=""> Salvage &nbsp;&nbsp;
-<img src="media/icon_Wildfire.png" height="26" align="middle" alt=""> Wildfire &nbsp;&nbsp;
-<img src="media/icon_Wind.png" height="26" align="middle" alt=""> Wind &nbsp;&nbsp;
-<img src="media/icon_Biotic.png" height="26" align="middle" alt=""> Biotic
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/legend_dark.png">
+    <img src="media/legend_light.png" width="600" alt="The six disturbance causes: clear cut, thinning, salvage, wildfire, wind and biotic">
+  </picture>
 </p>
 
-<img src="media/wildfire_timelapse.gif" align="right" width="340" hspace="12" alt="Sentinel-2 time-lapse of a wildfire, with the alert raised once the burn shows">
+<br>
+
+<img src="media/wildfire_timelapse.gif" align="right" width="320" hspace="24" vspace="6" alt="Sentinel-2 time-lapse of a wildfire, with the alert raised once the burn shows">
 
 **ODADi in numbers**
 
-🌍 **3777** forest locations across Europe, followed for several years<br>
-🛰️ **5.0 M** Sentinel-1 and **1.5 M** Sentinel-2 images<br>
-🏷️ **6** disturbance causes, annotated by experts ([DISFOR](https://huggingface.co/datasets/JR-DIGITAL/DISFOR))<br>
-🦋 a **350k**-parameter recurrent pipeline<br>
-⚡ median alert lag of **13 days** for our best model, against 50 for FORDEAD, the strongest baseline<br>
+🌍 **3777** forest locations across Europe, followed for several years
+
+🛰️ **5.0 M** Sentinel-1 and **1.5 M** Sentinel-2 images
+
+🏷️ **6** disturbance causes, annotated by experts ([DISFOR](https://huggingface.co/datasets/JR-DIGITAL/DISFOR))
+
+🦋 a **350k**-parameter recurrent pipeline
+
+⚡ median alert lag of **13 days** for our best model, against 50 for FORDEAD, the strongest baseline
+
 🤖 **16** released models, each trained on **5** folds
+
+<br clear="right">
 
 The benchmark also tests geospatial foundation models (GFMs): their frozen features feed our
 pipeline and a kNN probe. This repository holds the data loaders, the recurrent pipeline, the
 GFM feature extractors, the near-real-time baselines and the evaluation that turns predictions
 into alerts and scores them.
-
-<br clear="right">
 
 ## 📰 News
 
@@ -119,7 +126,7 @@ directory or on `PYTHONPATH`.
 - **[Model defaults](docs/model_defaults.md)**: scoring protocol and default settings
 
 <details>
-<summary><b>🧩 Repository layout</b></summary>
+<summary><b>Repository layout</b></summary>
 
 ```
 configs/     Hydra configs: data, models, extractors, baselines, trainer
@@ -140,7 +147,7 @@ results table.
 </details>
 
 <details>
-<summary><b>⚖️ Licences</b></summary>
+<summary><b>Licences</b></summary>
 
 | Part | Licence |
 | --- | --- |
